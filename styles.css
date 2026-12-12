@@ -217,3 +217,9 @@ footer.foot{max-width:1240px;margin:0 auto;padding:0 18px 30px;color:var(--muted
 footer.foot a{color:var(--muted)}
 .install{display:none}
 .install.show{display:inline-flex}
+
+/* Link to the Stotras section */
+.top-nav a.stotra-btn{background:#c2410c;color:#fff;font-weight:600;white-space:nowrap;box-shadow:0 3px 10px rgba(194,65,12,.3);font-family:'Noto Serif Devanagari','Nirmala UI','Kohinoor Devanagari',serif}
+.top-nav a.stotra-btn:hover{background:#a3360a}
+.bottom-nav a.stotra-tab{color:#f6a04d}
+@media (max-width:380px){.bottom-nav a{min-width:56px;padding:4px 6px}}

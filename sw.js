@@ -1,5 +1,5 @@
-/* Offline support: precache the whole app (version ebfbc5754a) */
-const CACHE = 'gita-ebfbc5754a';
+/* Offline support: precache the whole app (version 21a6d28364) */
+const CACHE = 'gita-21a6d28364';
 const FILES = [
 "./",
 "HOW-TO-INSTALL.md",
