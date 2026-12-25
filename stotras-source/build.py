@@ -255,6 +255,7 @@ def render_prayer(p: dict) -> str:
     body = f"""
 <header class="topbar">
   <a class="home" href="./" aria-label="All prayers">&#8592; <span class="L" data-l="en">All prayers</span><span class="L" data-l="hi">सभी प्रार्थनाएँ</span><span class="L" data-l="ml">എല്ലാ പ്രാർത്ഥനകളും</span></a>
+  <a class="gita-home" href="../" aria-label="Bhagavad Gita home">🏠 <span class="L" data-l="en">Gita Home</span><span class="L" data-l="hi">गीता मुखपृष्ठ</span><span class="L" data-l="ml">ഗീത ഹോം</span></a>
 </header>
 <main class="reader">
   <div class="title-block">
@@ -290,7 +291,9 @@ def render_home(prayers: list) -> str:
         )
         cats.append(f'<section class="cat"><h2>{tri(label)}</h2><ul class="cards">{lis}</ul></section>')
     body = f"""
-<div class="lotus-bg" aria-hidden="true"></div>
+<header class="topbar home-top">
+  <a class="gita-home" href="../" aria-label="Bhagavad Gita home">🏠 <span class="L" data-l="en">Gita Home</span><span class="L" data-l="hi">गीता मुखपृष्ठ</span><span class="L" data-l="ml">ഗീത ഹോം</span></a>
+</header>
 <main class="home-main">
   <header class="hero">
     <img src="img/lotus.svg" alt="" class="hero-lotus" width="120" height="84">
