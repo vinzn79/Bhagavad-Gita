@@ -226,3 +226,14 @@ footer.foot a{color:var(--muted)}
 .top-app{display:inline-flex;align-items:center;gap:6px;height:38px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;font-weight:600;cursor:pointer;white-space:nowrap;transition:background .15s,color .15s}
 .top-app:hover,.top-app:focus-visible{background:#f59e0b;color:#14234a;border-color:#f59e0b}
 @media (max-width:480px){.top-app{padding:0;width:38px;justify-content:center}.top-app .ta-txt{display:none}}
+
+/* Chapter summary and benefits */
+.ch-intro{display:grid;gap:14px;margin:18px 0 22px}
+.ci-card{background:rgba(255,255,255,.82);border:1px solid #eadcc0;border-radius:16px;padding:16px 20px;box-shadow:0 4px 14px rgba(20,35,74,.06)}
+.ci-card h2{font-size:1.15rem;margin:0 0 8px;color:var(--deep)}
+.ci-card p{margin:0;line-height:1.65;color:var(--ink)}
+.ci-card h3{font-size:.98rem;margin:0 0 6px;color:#b45309}
+.ci-card ul{margin:0;padding-left:1.15em;line-height:1.6;color:var(--ink)}
+.ci-card li{margin:4px 0}
+.ben-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:18px}
+@media (max-width:700px){.ben-grid{grid-template-columns:1fr;gap:12px}}

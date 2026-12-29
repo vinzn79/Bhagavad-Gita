@@ -165,9 +165,23 @@ async function viewChapters() {
   setBg('chakra'); navOn('chapters');
   view.innerHTML = `<span class="eyebrow">Shrimad Bhagavad Gita</span><h1>All 18 chapters</h1><p class="lede">Every chapter in order, from Arjuna's despair on the battlefield to the final teaching on freedom. Tap a chapter to read its shlokas.</p>${chapterGrid()}${footer()}`;
 }
+function chapterIntro(n) {
+  const all = S.chInfo && S.chInfo[n]; if (!all) return '';
+  const hi = S.lang === 'hi'; const d = hi ? all.hi : all.en;
+  const T = hi ? { s: 'अध्याय का सार', b: 'इस अध्याय से क्या मिलता है', t: 'आज की पीढ़ी के लिए', f: 'सदा के लिए' }
+               : { s: 'Chapter summary', b: 'What this chapter gives us', t: 'For today\'s generation', f: 'For all time' };
+  const li = a => a.map(x => `<li>${esc(x)}</li>`).join('');
+  return `<section class="ch-intro" lang="${hi ? 'hi' : 'en'}">
+    <div class="ci-card"><h2>${T.s}</h2><p>${esc(d.s)}</p></div>
+    <div class="ci-card ch-benefits"><h2>${T.b}</h2>
+      <div class="ben-grid"><div><h3>🌱 ${T.t}</h3><ul>${li(d.t)}</ul></div><div><h3>🪔 ${T.f}</h3><ul>${li(d.f)}</ul></div></div>
+    </div>
+  </section>`;
+}
 async function viewChapter(n, focus) {
   setBg('chakra'); navOn('chapters');
   await prep([n]);
+  if (!S.chInfo) { try { S.chInfo = await getJSON('data/chapters.json'); } catch (e) { S.chInfo = {}; } }
   const c = chMeta(n); const L = lang();
   const ids = S.index.filter(x => x.c === n).map(x => x.id);
   const count = ids.filter(id => !id.endsWith('.0')).length;
@@ -175,6 +189,7 @@ async function viewChapter(n, focus) {
   view.innerHTML = `
   <div class="ch-head"><span class="ch-num">${n}</span><div><div class="sa">${esc(c.sa)}</div>${scName}<h1 style="margin:0">${esc(S.lang === 'hi' ? c.hi : c.en)}</h1></div></div>
   <p class="lede">${esc(c.about)} <span style="color:var(--muted)">· ${count} shlokas</span></p>
+  ${chapterIntro(n)}
   ${S.meta.ready.includes(n) ? '' : `<div class="note-box">All ${count} Sanskrit shlokas of this chapter are here in every script. Translations, meanings and themes for Chapter ${n} are coming in the next update.</div>`}
   <nav class="ch-tabs" aria-label="Chapters">${S.meta.chapters.map(x => `<a href="#ch-${x.n}" class="${x.n === n ? 'on' : ''}" title="${esc(x.en)}">${x.n}</a>`).join('')}</nav>
   ${tableHead()}

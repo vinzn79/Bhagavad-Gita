@@ -1,5 +1,5 @@
-/* Offline support: precache the whole app (version e9f68fe061) */
-const CACHE = 'gita-e9f68fe061';
+/* Offline support: precache the whole app (version 477d131a4f) */
+const CACHE = 'gita-477d131a4f';
 const FILES = [
 "./",
 "HOW-TO-INSTALL.md",
@@ -299,6 +299,7 @@ const FILES = [
 "data/i18n/ur/ch9.json",
 "data/index.json",
 "data/meta.json",
+"data/chapters.json",
 "data/scripts/asm.json",
 "data/scripts/beng.json",
 "data/scripts/deva.json",
