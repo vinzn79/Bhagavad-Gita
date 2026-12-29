@@ -326,6 +326,7 @@ async function init() {
   window.addEventListener('hashchange', route);
   window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; });
   window.addEventListener('appinstalled', () => { S.installEvt = null; toast('Installed — open it from your home screen or apps'); });
+  if (isStandalone()) { const ta = $('#topApp'); ta.setAttribute('aria-label', 'Update app'); ta.querySelector('.ta-ico').textContent = '⟳'; ta.querySelector('.ta-txt').textContent = 'Update app'; }
   document.addEventListener('click', e => { if (e.target.closest('[data-app]')) { e.preventDefault(); appAction(); } });
   $('#appClose').onclick = () => { $('#appSheet').hidden = true; };
   $('#appSheet').addEventListener('click', e => { if (e.target.id === 'appSheet') $('#appSheet').hidden = true; });

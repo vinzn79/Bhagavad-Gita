@@ -66,7 +66,11 @@
     e.preventDefault();
     if (standalone) return updateApp(btn);
     if (deferred) { var d = deferred; deferred = null; d.prompt(); return; }
-    var help = btn.parentNode.nextElementSibling;
-    if (help && help.classList.contains("app-help")) { help.innerHTML = helpText(); help.hidden = !help.hidden; }
+    var help = btn.parentNode.nextElementSibling, fromTop = false;
+    if (!help || !help.classList.contains("app-help")) { help = document.querySelector(".app-help"); fromTop = true; }
+    if (!help) return;
+    help.innerHTML = helpText();
+    help.hidden = fromTop ? false : !help.hidden;
+    if (fromTop) help.scrollIntoView({ behavior: "smooth", block: "center" });
   });
 })();

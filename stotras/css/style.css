@@ -157,3 +157,11 @@ body.show-mal .mal { display: block; }
   body { background: #fff; }
   .verse { break-inside: avoid; border: 0; border-bottom: 1px solid #ddd; border-radius: 0; }
 }
+
+/* Install / update button in the top bar */
+.top-right { display: inline-flex; align-items: center; gap: 8px; }
+.top-app { display: inline-flex; align-items: center; gap: 6px; padding: 7px 14px; min-height: 36px; border-radius: 999px; border: 1px solid #14234a; background: transparent; color: #14234a; font: inherit; font-size: .92rem; white-space: nowrap; cursor: pointer; }
+.top-app:hover, .top-app:focus-visible { background: #f59e0b; border-color: #f59e0b; }
+.top-app .when-app, .standalone .top-app .when-browser { display: none; }
+.standalone .top-app .when-app { display: inline; }
+@media (max-width: 480px) { .top-app { padding: 0; width: 36px; justify-content: center; } .top-app .ta-txt { display: none !important; } }

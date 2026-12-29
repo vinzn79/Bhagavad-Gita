@@ -255,7 +255,10 @@ def render_prayer(p: dict) -> str:
     body = f"""
 <header class="topbar">
   <a class="home" href="./" aria-label="All prayers">&#8592; <span class="L" data-l="en">All prayers</span><span class="L" data-l="hi">सभी प्रार्थनाएँ</span><span class="L" data-l="ml">എല്ലാ പ്രാർത്ഥനകളും</span></a>
+  <span class="top-right">
+  <button type="button" class="top-app" data-app aria-label="Install app"><span class="when-browser">⬇ <span class="ta-txt L" data-l="en">Install app</span><span class="ta-txt L" data-l="hi">ऐप इंस्टॉल करें</span><span class="ta-txt L" data-l="ml">ആപ്പ് ഇൻസ്റ്റാൾ</span></span><span class="when-app">⟳ <span class="ta-txt L" data-l="en">Update app</span><span class="ta-txt L" data-l="hi">ऐप अपडेट करें</span><span class="ta-txt L" data-l="ml">ആപ്പ് അപ്ഡേറ്റ്</span></span></button>
   <a class="gita-home" href="../" aria-label="Bhagavad Gita home">🏠 <span class="L" data-l="en">Gita Home</span><span class="L" data-l="hi">गीता मुखपृष्ठ</span><span class="L" data-l="ml">ഗീത ഹോം</span></a>
+  </span>
 </header>
 <main class="reader">
   <div class="title-block">
@@ -294,7 +297,10 @@ def render_home(prayers: list) -> str:
         cats.append(f'<section class="cat"><h2>{tri(label)}</h2><ul class="cards">{lis}</ul></section>')
     body = f"""
 <header class="topbar home-top">
+  <span class="top-right">
+  <button type="button" class="top-app" data-app aria-label="Install app"><span class="when-browser">⬇ <span class="ta-txt L" data-l="en">Install app</span><span class="ta-txt L" data-l="hi">ऐप इंस्टॉल करें</span><span class="ta-txt L" data-l="ml">ആപ്പ് ഇൻസ്റ്റാൾ</span></span><span class="when-app">⟳ <span class="ta-txt L" data-l="en">Update app</span><span class="ta-txt L" data-l="hi">ऐप अपडेट करें</span><span class="ta-txt L" data-l="ml">ആപ്പ് അപ്ഡേറ്റ്</span></span></button>
   <a class="gita-home" href="../" aria-label="Bhagavad Gita home">🏠 <span class="L" data-l="en">Gita Home</span><span class="L" data-l="hi">गीता मुखपृष्ठ</span><span class="L" data-l="ml">ഗീത ഹോം</span></a>
+  </span>
 </header>
 <main class="home-main">
   <header class="hero">
