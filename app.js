@@ -125,7 +125,6 @@ async function viewHome() {
   for (const n of S.meta.ready) for (const [id, c] of Object.entries(S.content[n] || {})) if (c.t.some(t => t !== 'story')) pool.push(id);
   const id = pool[dayIndex(pool.length)]; const t = textFor(id); const [c, v] = id.split('.');
   const L = lang();
-  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.navigator.standalone;
   view.innerHTML = `
   <section class="hero">
     <div class="vod">
@@ -136,8 +135,7 @@ async function viewHome() {
       <div class="mean ${langCls(t.mLang)}" lang="${t.mLang}" style="margin-top:10px">${esc(t.m)}</div>
       <div style="margin-top:12px">${chips(t.c.t)}</div>
       <div class="vod-actions"><a class="btn" href="#ch-${c}">Read Chapter ${c}</a><button class="btn ghost" data-copy="${id}">Copy verse</button>
-        <button class="btn ghost install ${S.installEvt ? 'show' : ''}" id="installBtn">Install app</button></div>
-      ${isIOS ? '<div class="ai-note" style="margin-top:10px">To install on iPhone or iPad: tap Share, then “Add to Home Screen”.</div>' : ''}
+        ${appBtn('btn ghost')}</div>
     </div>
     <div class="hero-art"><img src="art/krishna.svg" alt="Shri Krishna playing the flute"></div>
   </section>
@@ -152,7 +150,6 @@ async function viewHome() {
     <div class="chips" style="gap:10px">${S.meta.themes.map(th => `<a class="chip big" style="--c:${th.c}" href="#theme-${th.id}"><i></i>${esc(th.en)} <span style="color:var(--muted)">· ${esc(th.hi)}</span></a>`).join('')}</div>
   </section>
   ${footer()}`;
-  const ib = $('#installBtn'); if (ib) ib.onclick = async () => { if (S.installEvt) { S.installEvt.prompt(); S.installEvt = null; ib.classList.remove('show'); } };
 }
 function chapterGrid() {
   return `<div class="ch-grid">${S.meta.chapters.map(c => {
@@ -162,7 +159,7 @@ function chapterGrid() {
   }).join('')}</div>`;
 }
 function footer() {
-  return `<footer class="foot about" style="padding:20px 0 0"><p><b>About the text.</b> Sanskrit verses follow the traditional text (all 700 shlokas, in the standard numbering). English and Hindi translations and meanings were written fresh for this app from the Sanskrit, following the traditional understanding; they are not copied from any published translation. Meanings in other Indian languages are AI translations. Scripts other than Devanagari are converted automatically from the Devanagari text. Illustrations are original artwork made for this app.</p></footer>`;
+  return `<footer class="foot about" style="padding:20px 0 0"><p><b>About the text.</b> Sanskrit verses follow the traditional text (all 700 shlokas, in the standard numbering). English and Hindi translations and meanings were written fresh for this app from the Sanskrit, following the traditional understanding; they are not copied from any published translation. Meanings in other Indian languages are AI translations. Scripts other than Devanagari are converted automatically from the Devanagari text. Illustrations are original artwork made for this app.</p><p>${appBtn('btn small ghost')}</p></footer>`;
 }
 async function viewChapters() {
   setBg('chakra'); navOn('chapters');
@@ -275,6 +272,33 @@ function openLang() {
 function closeLang() { $('#langSheet').hidden = true; $('#langBtn').focus(); }
 
 /* ---------- misc ---------- */
+/* Install / update the app */
+const isStandalone = () => window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+function appBtn(cls) { return `<button class="${cls}" data-app>${isStandalone() ? '⟳ Update app' : '⬇ Install app'}</button>`; }
+function installHelp() {
+  const ua = navigator.userAgent;
+  if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1))
+    return 'Tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.';
+  if (/SamsungBrowser/i.test(ua)) return 'Tap the <b>menu</b> (☰, bottom right), then <b>Add page to</b>, then <b>Home screen</b>.';
+  if (/Android/i.test(ua)) return 'Tap the <b>⋮</b> menu (top right), then <b>Install app</b> or <b>Add to Home screen</b>.';
+  if (/Edg\//.test(ua)) return 'Click the <b>⋯</b> menu, then <b>Apps</b>, then <b>Install this site as an app</b>.';
+  if (/Firefox/i.test(ua)) return 'Firefox on computers cannot install apps. Open this page in <b>Chrome</b> or <b>Edge</b> and click the install icon at the right end of the address bar.';
+  return 'Click the <b>install icon</b> at the right end of the address bar (a small screen with a down arrow), or open the <b>⋮</b> menu and choose <b>Install</b>. If you see <b>Open in app</b> instead, it is already installed.';
+}
+async function updateApp() {
+  toast('Updating…');
+  try {
+    const reg = 'serviceWorker' in navigator ? await navigator.serviceWorker.getRegistration() : null;
+    if (reg) await reg.update();
+    if (window.caches) for (const k of await caches.keys()) if (k.startsWith('gita-')) await caches.delete(k);
+  } catch (e) {}
+  setTimeout(() => location.reload(), 600);
+}
+async function appAction() {
+  if (isStandalone()) return updateApp();
+  if (S.installEvt) { const e = S.installEvt; S.installEvt = null; e.prompt(); try { const r = await e.userChoice; if (r.outcome === 'accepted') toast('Installing…'); } catch (x) {} return; }
+  $('#appHelp').innerHTML = installHelp(); $('#appSheet').hidden = false;
+}
 function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(t._tm); t._tm = setTimeout(() => t.classList.remove('show'), 1800); }
 function copyVerse(id) {
   const n = +id.split('.')[0]; const rec = S.scripts.deva[id]; const t = textFor(id);
@@ -300,7 +324,11 @@ async function init() {
   $('#sizeUp').onclick = () => { S.fs = Math.min(1.4, +(S.fs + .1).toFixed(1)); store.set('fs', S.fs); applyFs(); };
   $('#sizeDown').onclick = () => { S.fs = Math.max(.8, +(S.fs - .1).toFixed(1)); store.set('fs', S.fs); applyFs(); };
   window.addEventListener('hashchange', route);
-  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; $('#installBtn')?.classList.add('show'); });
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); S.installEvt = e; });
+  window.addEventListener('appinstalled', () => { S.installEvt = null; toast('Installed — open it from your home screen or apps'); });
+  document.addEventListener('click', e => { if (e.target.closest('[data-app]')) { e.preventDefault(); appAction(); } });
+  $('#appClose').onclick = () => { $('#appSheet').hidden = true; };
+  $('#appSheet').addEventListener('click', e => { if (e.target.id === 'appSheet') $('#appSheet').hidden = true; });
   await route();
   try { if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) {}
 }

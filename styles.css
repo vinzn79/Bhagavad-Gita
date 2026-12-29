@@ -215,8 +215,6 @@ mark{background:#fde8a8;color:inherit;border-radius:3px;padding:0 1px}
 .about p{max-width:70ch}
 footer.foot{max-width:1240px;margin:0 auto;padding:0 18px 30px;color:var(--muted);font-size:.82rem}
 footer.foot a{color:var(--muted)}
-.install{display:none}
-.install.show{display:inline-flex}
 
 /* Amber hover for menu buttons */
 .top-nav a{transition:background .15s,color .15s}
