@@ -35,16 +35,38 @@
   if ("serviceWorker" in navigator) {
     window.addEventListener("load", function () { navigator.serviceWorker.register("sw.js").catch(function () {}); });
   }
-  var deferred = null, hint = document.getElementById("install-hint");
-  window.addEventListener("beforeinstallprompt", function (e) {
-    e.preventDefault(); deferred = e; if (hint) hint.hidden = false;
+  // Install / update button (always visible)
+  var deferred = null;
+  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (standalone) document.documentElement.classList.add("standalone");
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; });
+  window.addEventListener("appinstalled", function () { deferred = null; });
+  function helpText() {
+    var ua = navigator.userAgent;
+    if (/iphone|ipad|ipod/i.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1))
+      return "Tap the <b>Share</b> button (the square with an arrow), then <b>Add to Home Screen</b>, then <b>Add</b>.";
+    if (/SamsungBrowser/i.test(ua)) return "Tap the <b>menu</b> (☰, bottom right), then <b>Add page to</b>, then <b>Home screen</b>.";
+    if (/Android/i.test(ua)) return "Tap the <b>⋮</b> menu (top right), then <b>Install app</b> or <b>Add to Home screen</b>.";
+    if (/Edg\//.test(ua)) return "Click the <b>⋯</b> menu, then <b>Apps</b>, then <b>Install this site as an app</b>.";
+    if (/Firefox/i.test(ua)) return "Firefox on computers cannot install apps. Open this page in <b>Chrome</b> or <b>Edge</b> and click the install icon at the right end of the address bar.";
+    return "Click the <b>install icon</b> at the right end of the address bar (a small screen with a down arrow), or open the <b>⋮</b> menu and choose <b>Install</b>. If you see <b>Open in app</b> instead, it is already installed.";
+  }
+  function updateApp(btn) {
+    btn.disabled = true;
+    var p = ("serviceWorker" in navigator) ? navigator.serviceWorker.getRegistration().then(function (r) { return r && r.update(); }) : Promise.resolve();
+    p.catch(function () {}).then(function () {
+      return window.caches ? caches.keys().then(function (ks) {
+        return Promise.all(ks.filter(function (k) { return k.indexOf("stotras-") === 0 && k.indexOf("font") < 0; }).map(function (k) { return caches.delete(k); }));
+      }) : null;
+    }).catch(function () {}).then(function () { setTimeout(function () { location.reload(); }, 400); });
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest("[data-app]");
+    if (!btn) return;
+    e.preventDefault();
+    if (standalone) return updateApp(btn);
+    if (deferred) { var d = deferred; deferred = null; d.prompt(); return; }
+    var help = btn.parentNode.nextElementSibling;
+    if (help && help.classList.contains("app-help")) { help.innerHTML = helpText(); help.hidden = !help.hidden; }
   });
-  var btn = document.getElementById("install-btn");
-  if (btn) btn.addEventListener("click", function () {
-    if (!deferred) return; deferred.prompt(); deferred = null; hint.hidden = true;
-  });
-  var ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-  var standalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone;
-  var iosHint = document.getElementById("ios-hint");
-  if (ios && !standalone && iosHint) iosHint.hidden = false;
 })();

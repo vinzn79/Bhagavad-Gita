@@ -271,6 +271,8 @@ def render_prayer(p: dict) -> str:
 </main>
 <a href="#" class="totop" aria-label="Back to top">&#8593;</a>
 <footer class="foot"><a href="./">Stotras for All</a> · <a href="../">Bhagavad Gita for All</a>
+<p class="install-hint"><button type="button" class="app-btn" data-app><span class="when-browser">⬇ <span class="L" data-l="en">Install app</span><span class="L" data-l="hi">ऐप इंस्टॉल करें</span><span class="L" data-l="ml">ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></span><span class="when-app">⟳ <span class="L" data-l="en">Update app</span><span class="L" data-l="hi">ऐप अपडेट करें</span><span class="L" data-l="ml">ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക</span></span></button></p>
+<p class="app-help" id="app-help" hidden></p>
 <p class="note"><span class="L" data-l="en">Meanings are simple renderings for devotional reading. Please let us know of any correction.</span><span class="L" data-l="hi">अर्थ भक्तिपूर्ण पठन हेतु सरल भाव में दिए गए हैं। कोई त्रुटि हो तो कृपया बताएँ।</span><span class="L" data-l="ml">അർത്ഥങ്ങൾ ഭക്തിപൂർവമായ വായനയ്ക്കുള്ള ലളിതമായ വിവരണങ്ങളാണ്. തെറ്റുകൾ ഉണ്ടെങ്കിൽ ദയവായി അറിയിക്കുക.</span></p></footer>
 """
     return page(f"{p['title']['en']} – {p['title']['hi']} | Stotras for All", body, page_class="prayer")
@@ -302,8 +304,8 @@ def render_home(prayers: list) -> str:
   </header>
   {CONTROLS.replace('<label class="toggle"><input type="checkbox" id="mal-toggle"> <span>Malayalam script</span></label>', '')}
   {''.join(cats)}
-  <p class="install-hint" id="install-hint" hidden><button type="button" id="install-btn">Install on this device</button></p>
-  <p class="ios-hint" id="ios-hint" hidden>On iPhone / iPad: tap <b>Share</b> then <b>Add to Home Screen</b> to install.</p>
+  <p class="install-hint"><button type="button" class="app-btn" data-app><span class="when-browser">⬇ <span class="L" data-l="en">Install app</span><span class="L" data-l="hi">ऐप इंस्टॉल करें</span><span class="L" data-l="ml">ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക</span></span><span class="when-app">⟳ <span class="L" data-l="en">Update app</span><span class="L" data-l="hi">ऐप अपडेट करें</span><span class="L" data-l="ml">ആപ്പ് അപ്ഡേറ്റ് ചെയ്യുക</span></span></button></p>
+  <p class="app-help" id="app-help" hidden></p>
 </main>
 <footer class="foot"><a href="../">Bhagavad Gita for All</a></footer>
 """
